@@ -1,30 +1,37 @@
 import axios from 'axios';
 
 async function GetMF(scheme) {
-    const API_URL = `https://api.mfapi.in/mf/${scheme}?startDate=2024-01-01&endDate=2024-02-02`;
+    const API_URL = `https://api.mfapi.in/mf/${scheme}`;
     return axios.get(API_URL)
 }
 
 
-export async function GetAllMF(fundsid, setFundsData) {
+export async function GetMFData(fundsid, setFundsData) {
     try {
         const promiseArray = fundsid.map(id => GetMF(id));
         const responses = await Promise.all(promiseArray);
         const combinedData = responses.map(response => response.data);
         const transformedObject = combinedData.reduce((acc, currentItem) => {
             acc[currentItem.meta.scheme_code] = currentItem;
+            acc[currentItem.meta.scheme_code]["start-date"] = currentItem.data[currentItem.data.length - 1].date;
+            acc[currentItem.meta.scheme_code].data = currentItem.data.reduce((emp, ci) => {
+                emp[ci.date] = ci.nav;
+                return emp;
+            }, {})
+
             return acc;
         }, {});
-        console.log(transformedObject);
-        setFundsData(transformedObject);
+        setFundsData(prevData => ({
+            ...prevData,
+            ...transformedObject
+        }));
     } catch (err) {
         console.error("Error fetching data:", err);
     }
 }
 
-export async function GetMFScheme(setFunds, setFundsData) {
+export async function GetMFScheme(setFunds) {
     const API_URL = 'https://api.mfapi.in/mf';
-    // const API_URL = 'https://api.mfapi.in/mf?limit=18000&offset=2';
     axios.get(API_URL)
         .then(response => {
             const jsonData = response.data.filter(item => {
@@ -34,9 +41,12 @@ export async function GetMFScheme(setFunds, setFundsData) {
                 const isNotIDCW = !name.includes('IDCW');
                 const isNotBonus = !name.includes('Bonus Option');
                 return isNotNull && isGrowth && isNotIDCW && isNotBonus;
-            });
+            }).reduce((acc, currentItem) => {
+                acc[currentItem.schemeCode] = currentItem;
+                return acc;
+            }, {});
+
             setFunds(jsonData);
-            // GetAllMF(jsonData.map(fund => fund.schemeCode), setFundsData);
         })
         .catch(error => {
             console.error('There was an error!', error);

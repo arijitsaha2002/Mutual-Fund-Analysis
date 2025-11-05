@@ -1,5 +1,6 @@
+import { GetMFData } from "./FetchData";
 
-export function FundsTable(funds, isSelected, Select) {
+export function FundsTable(funds, isSelected, Select, fundData, setFundData) {
     return (
         <table>
             <thead>
@@ -11,8 +12,7 @@ export function FundsTable(funds, isSelected, Select) {
             </thead>
 
             <tbody>
-                {funds.map((fund) => (
-                    // 🚨 Key Prop is CRITICAL: Use a unique identifier for each row
+                {Object.values(funds).map((fund) => (
                     <tr key={fund.schemeCode}>
                         <td>{fund.schemeCode}</td>
                         <td>{fund.schemeName}</td>
@@ -29,6 +29,9 @@ export function FundsTable(funds, isSelected, Select) {
                                     }))
                                     prev[fundId] = !prevValue
                                     localStorage.setItem('selectedFunds', JSON.stringify(prev))
+                                    if (!(fundId in fundData)) {
+                                        GetMFData([fundId], setFundData);
+                                    }
                                 }
                             } /> </td>
                     </tr>

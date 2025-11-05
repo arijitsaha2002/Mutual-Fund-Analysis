@@ -1,18 +1,20 @@
-import logo from './logo.svg';
-import { useActionState, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import './App.css';
-import { GetMFScheme } from './components/FetchData';
+import { GetMFData, GetMFScheme } from './components/FetchData';
 import { FundsTable } from './components/MutualFunds';
+import { FundsDetailsTable } from './components/FundsDetails';
 
 function App() {
 	const [funds, setFunds] = useState(0)
+	const [fundData, setFundData] = useState({})
 	const [activeTab, setActiveTab] = useState(true);
 	const [isSelected, Select] = useState({});
 
 	useEffect(() => {
-		GetMFScheme(setFunds, setFunds);
+		GetMFScheme(setFunds);
 		const useFunds = JSON.parse(localStorage.getItem('selectedFunds')) || {};
 		Select(useFunds)
+		GetMFData(Object.keys(useFunds), setFundData);
 	}, [])
 
 	return (
@@ -22,10 +24,10 @@ function App() {
 				<button onClick={() => { setActiveTab(false) }}>My MutualFunds</button>
 			</div>
 			{(activeTab) && (<div>
-				{funds ? FundsTable(funds, isSelected, Select) : "Loading..."}
+				{funds ? FundsTable(funds, isSelected, Select, fundData, setFundData) : "Loading..."}
 			</div>)}
 			{(!activeTab) && (<div>
-				My PortFolio
+				{FundsDetailsTable(funds, isSelected, fundData)}
 			</div>)}
 		</div>
 	);
