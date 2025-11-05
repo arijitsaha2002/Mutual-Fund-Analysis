@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/Mutual-Fund-Analysis/static/css/main.88234073.css",
+    "main.js": "/Mutual-Fund-Analysis/static/js/main.56303c35.js",
+    "static/js/453.295d0c5a.chunk.js": "/Mutual-Fund-Analysis/static/js/453.295d0c5a.chunk.js",
+    "index.html": "/Mutual-Fund-Analysis/index.html",
+    "main.88234073.css.map": "/Mutual-Fund-Analysis/static/css/main.88234073.css.map",
+    "main.56303c35.js.map": "/Mutual-Fund-Analysis/static/js/main.56303c35.js.map",
+    "453.295d0c5a.chunk.js.map": "/Mutual-Fund-Analysis/static/js/453.295d0c5a.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.88234073.css",
+    "static/js/main.56303c35.js"
+  ]
+}
