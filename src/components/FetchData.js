@@ -11,8 +11,12 @@ export async function GetAllMF(fundsid, setFundsData) {
         const promiseArray = fundsid.map(id => GetMF(id));
         const responses = await Promise.all(promiseArray);
         const combinedData = responses.map(response => response.data);
-        console.log(combinedData)
-        setFundsData(combinedData);
+        const transformedObject = combinedData.reduce((acc, currentItem) => {
+            acc[currentItem.meta.scheme_code] = currentItem;
+            return acc;
+        }, {});
+        console.log(transformedObject);
+        setFundsData(transformedObject);
     } catch (err) {
         console.error("Error fetching data:", err);
     }
@@ -30,9 +34,9 @@ export async function GetMFScheme(setFunds, setFundsData) {
                 const isNotIDCW = !name.includes('IDCW');
                 const isNotBonus = !name.includes('Bonus Option');
                 return isNotNull && isGrowth && isNotIDCW && isNotBonus;
-            }).slice(0, 50);
+            });
             setFunds(jsonData);
-            GetAllMF(jsonData.map(fund => fund.schemeCode), setFundsData);
+            // GetAllMF(jsonData.map(fund => fund.schemeCode), setFundsData);
         })
         .catch(error => {
             console.error('There was an error!', error);

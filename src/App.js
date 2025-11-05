@@ -6,13 +6,27 @@ import { FundsTable } from './components/MutualFunds';
 
 function App() {
 	const [funds, setFunds] = useState(0)
-	const [fundsData, setFundsData] = useState(0)
+	const [activeTab, setActiveTab] = useState(true);
+	const [isSelected, Select] = useState({});
+
 	useEffect(() => {
-		GetMFScheme(setFunds, setFundsData);
+		GetMFScheme(setFunds, setFunds);
+		const useFunds = JSON.parse(localStorage.getItem('selectedFunds')) || {};
+		Select(useFunds)
 	}, [])
+
 	return (
 		<div>
-			{funds ? FundsTable(funds) : "Loading..."}
+			<div>
+				<button onClick={() => { setActiveTab(true) }}>All MutualFunds</button>
+				<button onClick={() => { setActiveTab(false) }}>My MutualFunds</button>
+			</div>
+			{(activeTab) && (<div>
+				{funds ? FundsTable(funds, isSelected, Select) : "Loading..."}
+			</div>)}
+			{(!activeTab) && (<div>
+				My PortFolio
+			</div>)}
 		</div>
 	);
 }

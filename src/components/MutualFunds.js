@@ -1,10 +1,12 @@
-export function FundsTable(funds) {
+
+export function FundsTable(funds, isSelected, Select) {
     return (
         <table>
             <thead>
                 <tr>
                     <th>ID</th>
                     <th>Name</th>
+                    <th>Select</th>
                 </tr>
             </thead>
 
@@ -14,6 +16,21 @@ export function FundsTable(funds) {
                     <tr key={fund.schemeCode}>
                         <td>{fund.schemeCode}</td>
                         <td>{fund.schemeName}</td>
+                        <td> <input type="checkbox"
+                            checked={!!isSelected[fund.schemeCode]}
+                            onChange={
+                                () => {
+                                    const fundId = fund.schemeCode;
+                                    let prev = isSelected;
+                                    const prevValue = !!isSelected[fund.schemeCode]
+                                    Select(previousData => ({
+                                        ...previousData,
+                                        [fundId]: !prevValue
+                                    }))
+                                    prev[fundId] = !prevValue
+                                    localStorage.setItem('selectedFunds', JSON.stringify(prev))
+                                }
+                            } /> </td>
                     </tr>
                 ))}
             </tbody>
